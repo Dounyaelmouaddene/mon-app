@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../mon-app/.streamlit"
+		},
+		{
+			"path": "../mon-app/scripts"
+		},
+		{
+			"path": "../mon-app/src"
+		}
+	]
+}
