@@ -42,129 +42,112 @@ st.set_page_config(
 
 CSS = """
 <style>
-    /* Arrière-plan et mise en page */
-    .stApp {
-        background: #071426;
-        color: #EAF2FA;
-    }
-
+    /* Mise en page générale et espacements */
     .block-container {
-        padding-top: 1.6rem;
-        padding-bottom: 2rem;
-        max-width: 1400px;
+        padding-top: 1.8rem;
+        padding-bottom: 2.5rem;
+        max-width: 1320px;
     }
 
-    /* Titres */
-    h1, h2, h3, h4 {
-        color: #EAF2FA !important;
+    /* Typographie moderne pour les titres */
+    h1 {
+        color: #0F172A;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        font-size: 2.1rem;
+    }
+    h2, h3 {
+        color: #1E293B;
+        font-weight: 700;
+        letter-spacing: -0.015em;
     }
 
-    /* Texte général */
-    p, label, .stMarkdown {
-        color: #C5D3E2;
+    /* Cartes des indicateurs (st.metric) avec ombre douce et bordure fine */
+    div[data-testid="stMetric"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 16px 20px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    div[data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
     }
 
-    /* Cartes */
-    .rp-card {
-        background: #102640;
-        border: 1px solid rgba(34, 211, 197, 0.22);
-        border-radius: 14px;
-        padding: 18px 20px;
-        margin-bottom: 14px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    /* Barre latérale (Sidebar) structurée */
+    section[data-testid="stSidebar"] {
+        background-color: #FFFFFF;
+        border-right: 1px solid #E2E8F0;
     }
 
-    .rp-card h4 {
-        margin: 0 0 8px 0;
-        font-size: 1rem;
-        color: #22D3C5 !important;
+    /* Boutons arrondis et modernes */
+    .stButton > button {
+        border-radius: 8px;
+        font-weight: 600;
+        border: 1px solid #CBD5E1;
+        padding: 0.45rem 1rem;
+        transition: all 0.15s ease;
+    }
+    .stButton > button:hover {
+        border-color: #2563EB;
+        color: #2563EB;
     }
 
-    .rp-card p {
-        margin: 0;
-        font-size: 0.9rem;
-        color: #C5D3E2 !important;
+    /* Onglets (Tabs) style pilule moderne */
+    button[data-baseweb="tab"] {
+        border-radius: 8px 8px 0 0;
+        font-weight: 600;
+        padding: 8px 16px;
     }
 
-    /* Badges */
+    /* Badge de risque RiskPilot modernisé */
     .rp-badge {
         display: inline-block;
         padding: 6px 14px;
-        border-radius: 20px;
-        background: #22D3C5;
-        color: #071426 !important;
-        font-weight: 700;
+        border-radius: 999px;
+        color: #FFFFFF;
+        font-weight: 600;
         font-size: 0.9rem;
-        letter-spacing: 0.3px;
+        letter-spacing: 0.01em;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+    /* Fond général et cartes de la page d'accueil */
+    .stApp {
+        background-color: #F8FAFC;
     }
 
-    /* Alertes */
-    .rp-alerte {
-        border-left-width: 5px;
-        border-left-style: solid;
-        border-radius: 8px;
-    }
-
-    /* Petit texte */
-    .rp-small {
-        font-size: 0.82rem;
-        color: #9DB0C5 !important;
-    }
-
-    /* Boutons */
-    .stButton > button {
-        background: #22D3C5;
-        color: #071426;
-        border: none;
-        border-radius: 9px;
-        font-weight: 700;
-        transition: 0.2s ease;
-    }
-
-    .stButton > button:hover {
-        background: #5CE8DC;
-        color: #071426;
-        border: none;
-    }
-
-    /* Champs de saisie */
-    .stTextInput input,
-    .stNumberInput input,
-    .stSelectbox div[data-baseweb="select"] {
-        background-color: #102640;
-        color: #EAF2FA;
-        border-radius: 8px;
-    }
-
-    /* Indicateurs financiers */
-    [data-testid="stMetric"] {
-        background: #102640;
-        border: 1px solid rgba(34, 211, 197, 0.2);
-        padding: 14px;
+    .rp-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid #2563EB;
         border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .rp-card h4 {
+        margin: 0 0 6px 0;
+        color: #0F172A;
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+    .rp-card p {
+        margin: 0;
+        color: #475569;
+        font-size: 0.94rem;
+        line-height: 1.5;
     }
 
-    [data-testid="stMetricLabel"] {
-        color: #9DB0C5;
-    }
-
-    [data-testid="stMetricValue"] {
-        color: #22D3C5;
-    }
-
-    /* Barre latérale */
-    [data-testid="stSidebar"] {
-        background: #0B1D33;
-    }
-
-    /* Pied de page */
-    footer {
-        visibility: hidden;
+    /* Texte secondaire dans la barre latérale */
+    .rp-small {
+        color: #64748B;
+        font-size: 0.85rem;
+        line-height: 1.4;
     }
 </style>
 """
-
-
 st.markdown(CSS, unsafe_allow_html=True)
 
 
