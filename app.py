@@ -297,6 +297,11 @@ a {
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #111D30, #0B1424) !important;
 }
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] div {
+    color: #0F172A !important;
+    font-weight: 600 !important;
+}
 
 </style>
 """
