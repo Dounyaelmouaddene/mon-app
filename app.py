@@ -62,6 +62,28 @@ CSS = """
 }
 
 /* 2. HIDE UNNECESSARY STREAMLIT ELEMENTS */
+/* Restaurer la flèche / bouton d'ouverture & fermeture de la sidebar */
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="collapsedControl"] button {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    color: #13D6C0 !important;
+}
+
+/* S'assurer que le SVG de la flèche reste visible */
+[data-testid="collapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] svg {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #13D6C0 !important;
+    fill: currentColor !important;
+}
 #MainMenu,
 a[href*="github.com"],
 button[title*="Fork"],
