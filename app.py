@@ -1752,7 +1752,17 @@ def _rapport_excel_bytes(
 
     return buffer.getvalue()
 def page_score(analyse_courante: dict) -> None:
-    st.title("⚠️ Score de risque & alertes")
+    st.markdown("""
+        <div class="rp-home-hero">
+            <div class="rp-small">RISKPILOT · ANALYSE DU RISQUE</div>
+            <h1>Score de risque & alertes</h1>
+            <p>
+                Évaluez la situation financière de l'entreprise,
+                identifiez les facteurs de risque et anticipez
+                les difficultés potentielles.
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
 
     result = analyse_courante["result"]
     ratios = analyse_courante["ratios"]

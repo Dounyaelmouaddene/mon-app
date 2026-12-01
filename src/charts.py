@@ -112,37 +112,84 @@ def empty_figure(message: str = "Données insuffisantes pour tracer ce graphique
 
 def gauge_score(score: float, cls: dict, height: int = 300) -> go.Figure:
     """Jauge du score global de solidité financière (0-100)."""
+
     steps = [
-        dict(range=[c["min"], min(c["max"], 100)], color=c["color"] + "33")
+        dict(
+            range=[c["min"], min(c["max"], 100)],
+            color=c["color"] + "33"
+        )
         for c in reversed(cfg.RISK_CLASSES)
     ]
+
     fig = go.Figure(go.Indicator(
         mode="gauge+number+delta",
         value=score,
-        number=dict(suffix=" / 100", font=dict(size=34)),
-        delta=dict(reference=50, increasing=dict(color=COLOR_GOOD),
-                   decreasing=dict(color=COLOR_BAD), suffix=" vs seuil 50"),
-        title=dict(text=f"<b>Score de solidité financière</b><br>"
-                        f"<span style='font-size:13px'>Classe {cls.get('code')} — "
-                        f"{cls.get('label')}</span>",
-                   font=dict(size=14)),
+
+        number=dict(
+            suffix=" / 100",
+            font=dict(size=38, color="#EAF2FA"),
+        ),
+
+        delta=dict(
+            reference=50,
+            increasing=dict(color=COLOR_GOOD),
+            decreasing=dict(color=COLOR_BAD),
+            suffix=" vs seuil 50",
+            font=dict(size=13),
+        ),
+
+        title=dict(
+            text=(
+                "<b>Solidité financière</b><br>"
+                f"<span style='font-size:13px'>"
+                f"Classe {cls.get('code')} — {cls.get('label')}"
+                "</span>"
+            ),
+            font=dict(size=16, color="#EAF2FA"),
+        ),
+
         gauge=dict(
-            axis=dict(range=[0, 100], tickwidth=1, tickcolor=COLOR_GRID),
-            bar=dict(color=_gauge_color(score), thickness=0.28),
+            shape="angular",
+            axis=dict(
+                range=[0, 100],
+                tickwidth=1,
+                tickcolor=COLOR_GRID,
+                tickfont=dict(size=11, color=COLOR_NEUTRAL),
+            ),
+            bar=dict(
+                color=_gauge_color(score),
+                thickness=0.30,
+            ),
             bgcolor="rgba(0,0,0,0)",
             borderwidth=0,
             steps=steps,
-            threshold=dict(line=dict(color=COLOR_PRIMARY, width=3),
-                           thickness=0.8, value=score),
+            threshold=dict(
+                line=dict(color=COLOR_PRIMARY, width=3),
+                thickness=0.80,
+                value=max(0, min(100, score)),
+            ),
         ),
     ))
-    fig.update_layout(**LAYOUT_BASE, height=height)
+
+    options = dict(LAYOUT_BASE)
+    options.update(
+        height=height,
+        margin=dict(l=30, r=30, t=85, b=35),
+    )
+    fig.update_layout(**options)
+
     return fig
 
 
-def gauge_pd(pd_value: float, weights: Optional[dict] = None, height: int = 300) -> go.Figure:
+def gauge_pd(
+    pd_value: float,
+    weights: Optional[dict] = None,
+    height: int = 300
+) -> go.Figure:
     """Jauge de probabilité de défaut à 12 mois (en %)."""
+
     pct = max(0.0, min(100.0, pd_value * 100.0))
+
     if pct < 5:
         color = COLOR_GOOD
     elif pct < 10:
@@ -153,20 +200,58 @@ def gauge_pd(pd_value: float, weights: Optional[dict] = None, height: int = 300)
         color = "#E8710A"
     else:
         color = COLOR_BAD
+
+    # Adaptation de l'échelle si la probabilité dépasse 60 %
+    borne = max(60, min(100, int((pct + 9) // 10) * 10))
+
     sous_titre = ""
     if weights:
-        noms = {"expert": "expert", "altman": "Altman", "ml": "apprentissage"}
-        details = " · ".join(f"{noms.get(k, k)} {v:.0%}" for k, v in weights.items())
-        sous_titre = f"<br><span style='font-size:11px'>Pondération : {details}</span>"
+        noms = {
+            "expert": "Expert",
+            "altman": "Altman",
+            "ml": "Apprentissage"
+        }
+        details = " · ".join(
+            f"{noms.get(k, k)} {v:.0%}"
+            for k, v in weights.items()
+        )
+        sous_titre = (
+            f"<br><span style='font-size:11px'>"
+            f"Pondération : {details}</span>"
+        )
+
     fig = go.Figure(go.Indicator(
         mode="gauge+number",
         value=round(pct, 1),
-        number=dict(suffix=" %", font=dict(size=34)),
-        title=dict(text="<b>Probabilité de défaut estimée (12 mois)</b>" + sous_titre,
-                   font=dict(size=14)),
+
+        number=dict(
+            suffix=" %",
+            font=dict(size=38, color="#EAF2FA"),
+        ),
+
+        title=dict(
+            text=(
+                "<b>Probabilité de défaut</b>"
+                "<br><span style='font-size:12px'>"
+                "Estimation à 12 mois</span>"
+                + sous_titre
+            ),
+            font=dict(size=15, color="#EAF2FA"),
+        ),
+
         gauge=dict(
-            axis=dict(range=[0, 60], ticksuffix=" %", tickwidth=1),
-            bar=dict(color=color, thickness=0.28),
+            shape="angular",
+            axis=dict(
+                range=[0, borne],
+                ticksuffix=" %",
+                tickwidth=1,
+                tickcolor=COLOR_GRID,
+                tickfont=dict(size=11, color=COLOR_NEUTRAL),
+            ),
+            bar=dict(
+                color=color,
+                thickness=0.30,
+            ),
             bgcolor="rgba(0,0,0,0)",
             borderwidth=0,
             steps=[
@@ -174,31 +259,70 @@ def gauge_pd(pd_value: float, weights: Optional[dict] = None, height: int = 300)
                 dict(range=[5, 10], color="#7CB34222"),
                 dict(range=[10, 20], color=COLOR_WARN + "22"),
                 dict(range=[20, 35], color="#E8710A22"),
-                dict(range=[35, 60], color=COLOR_BAD + "22"),
+                dict(range=[35, borne], color=COLOR_BAD + "22"),
             ],
         ),
     ))
-    fig.update_layout(**LAYOUT_BASE, height=height)
+
+    options = dict(LAYOUT_BASE)
+    options.update(
+        height=height,
+        margin=dict(l=30, r=30, t=85, b=35),
+    )
+    fig.update_layout(**options)
+
     return fig
 
 
-def gauge_altman(z: Optional[float], height: int = 300) -> go.Figure:
+def gauge_altman(
+    z: Optional[float],
+    height: int = 300
+) -> go.Figure:
     """Positionnement sur l'échelle du Z'-Score d'Altman."""
+
     if not is_number(z):
-        return empty_figure("Z'-Score non calculable (données de bilan incomplètes).")
+        return empty_figure(
+            "Z'-Score non calculable (données de bilan incomplètes)."
+        )
+
     z = float(z)
-    borne = 6.0
+
+    # Échelle adaptée aux valeurs supérieures à 6
+    borne = max(6.0, float(int(z) + 1) if z > 6 else 6.0)
     pos = max(0.0, min(borne, z))
+
     fig = go.Figure(go.Indicator(
         mode="gauge+number",
         value=round(z, 2),
-        number=dict(font=dict(size=34), valueformat=".2f"),
-        title=dict(text="<b>Altman Z'-Score</b><br>"
-                        "<span style='font-size:12px'>Sain > 2,90 · Gris 1,23 – 2,90 · "
-                        "Détresse < 1,23</span>", font=dict(size=13)),
+
+        number=dict(
+            font=dict(size=38, color="#EAF2FA"),
+            valueformat=".2f",
+        ),
+
+        title=dict(
+            text=(
+                "<b>Altman Z'-Score</b><br>"
+                "<span style='font-size:12px'>"
+                "Sain &gt; 2,90 · Gris 1,23 – 2,90 · "
+                "Détresse &lt; 1,23"
+                "</span>"
+            ),
+            font=dict(size=15, color="#EAF2FA"),
+        ),
+
         gauge=dict(
-            axis=dict(range=[0, borne], tickwidth=1),
-            bar=dict(color=COLOR_PRIMARY, thickness=0.25),
+            shape="angular",
+            axis=dict(
+                range=[0, borne],
+                tickwidth=1,
+                tickcolor=COLOR_GRID,
+                tickfont=dict(size=11, color=COLOR_NEUTRAL),
+            ),
+            bar=dict(
+                color=COLOR_PRIMARY,
+                thickness=0.30,
+            ),
             bgcolor="rgba(0,0,0,0)",
             borderwidth=0,
             steps=[
@@ -206,13 +330,22 @@ def gauge_altman(z: Optional[float], height: int = 300) -> go.Figure:
                 dict(range=[1.23, 2.90], color=COLOR_WARN + "33"),
                 dict(range=[2.90, borne], color=COLOR_GOOD + "33"),
             ],
-            threshold=dict(line=dict(color=COLOR_SECONDARY, width=3),
-                           thickness=0.85, value=pos),
+            threshold=dict(
+                line=dict(color=COLOR_SECONDARY, width=3),
+                thickness=0.85,
+                value=pos,
+            ),
         ),
     ))
-    fig.update_layout(**LAYOUT_BASE, height=height)
-    return fig
 
+    options = dict(LAYOUT_BASE)
+    options.update(
+        height=height,
+        margin=dict(l=30, r=30, t=85, b=35),
+    )
+    fig.update_layout(**options)
+
+    return fig
 
 # --------------------------------------------------------------------------- #
 # 2. Analyse multidimensionnelle
