@@ -40,21 +40,234 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+
 CSS = """
 <style>
-    /* Masquer le menu principal Streamlit et les boutons Fork / GitHub en haut à droite */
-    #MainMenu,
-    header[data-testid="stHeader"] [data-testid="stToolbar"],
-    div[data-testid="stToolbar"],
-    a[href*="github.com"],
-    button[title*="Fork"],
-    button[aria-label*="Fork"] {
-        display: none !important;
-    }
+
+/* ==============================
+   RISK PILOT - DARK PREMIUM THEME
+   ============================== */
+
+/* 1. GLOBAL BACKGROUND */
+.stApp {
+    background: linear-gradient(135deg, #0B1220 0%, #101C30 55%, #0D1728 100%);
+    color: #F4F7FC;
+}
+
+/* Main content */
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1450px;
+}
+
+/* 2. HIDE STREAMLIT HEADER */
+#MainMenu,
+header[data-testid="stHeader"] [data-testid="stToolbar"],
+div[data-testid="stToolbar"],
+a[href*="github.com"],
+button[title*="Fork"],
+button[aria-label*="Fork"] {
+    display: none !important;
+}
+
+/* 3. SIDEBAR */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #111D30, #0B1424);
+    border-right: 1px solid #263B55;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #E2EAF5;
+}
+
+/* 4. HEADINGS */
+h1 {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: #EAF4FF !important;
+    font-weight: 700 !important;
+}
+
+/* 5. PARAGRAPHS */
+p, label, .stMarkdown {
+    color: #D5E1F0;
+}
+
+/* 6. METRIC CARDS */
+div[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #1A2B43, #142238);
+    border: 1px solid #294663;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.20);
+    transition: all 0.25s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    border-color: #13D6C0;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(19,214,192,0.12);
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #AFC2D9 !important;
+    font-weight: 600;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #13D6C0 !important;
+    font-weight: 800;
+}
+
+/* 7. BUTTONS */
+.stButton > button,
+.stDownloadButton > button {
+    background: linear-gradient(135deg, #13BFAE, #168BDB);
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.3rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: linear-gradient(135deg, #18E0CA, #3985FF);
+    box-shadow: 0 5px 18px rgba(19,214,192,0.25);
+    transform: translateY(-2px);
+}
+
+/* 8. INPUTS */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] {
+    background-color: #18283E !important;
+    color: #FFFFFF !important;
+    border: 1px solid #34516F !important;
+    border-radius: 9px !important;
+}
+
+/* 9. DATAFRAMES */
+div[data-testid="stDataFrame"] {
+    border: 1px solid #294663;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* 10. TABS */
+button[data-baseweb="tab"] {
+    color: #AFC2D9 !important;
+    font-weight: 600;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #13D6C0 !important;
+    border-bottom-color: #13D6C0 !important;
+}
+
+/* 11. ALERTS */
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+    border: 1px solid #34516F;
+}
+
+/* 12. DIVIDERS */
+hr {
+    border-color: #294663 !important;
+}
+
+/* 13. SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B1220;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #34516F;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #13D6C0;
+}
+
+/* ===== RISK PILOT 2.0 - VISUAL FIXES ===== */
+
+/* Header blanc */
+header[data-testid="stHeader"] {
+    background: #0B1220 !important;
+}
+
+.stApp {
+    background: #0B1220 !important;
+}
+
+/* Barre supérieure */
+[data-testid="stDecoration"] {
+    background: linear-gradient(90deg, #13D6C0, #3985FF) !important;
+}
+
+/* Menus déroulants */
+div[data-baseweb="select"] > div {
+    background-color: #18283E !important;
+    border: 1px solid #34516F !important;
+    color: #FFFFFF !important;
+}
+
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] input {
+    color: #FFFFFF !important;
+}
+
+/* Options des menus */
+ul[data-testid="stVirtualDropdown"] {
+    background-color: #18283E !important;
+}
+
+li[role="option"] {
+    background-color: #18283E !important;
+    color: #FFFFFF !important;
+}
+
+li[role="option"]:hover {
+    background-color: #254563 !important;
+}
+
+/* Champs de saisie */
+input, textarea {
+    background-color: #18283E !important;
+    color: #FFFFFF !important;
+}
+
+/* Séparation des sections */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: #294663 !important;
+    border-radius: 14px !important;
+}
+
+/* Liens */
+a {
+    color: #13D6C0 !important;
+}
+
+/* Sidebar navigation */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #111D30, #0B1424) !important;
+}
+
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
-
 
 # --------------------------------------------------------------------------- #
 # État de session
@@ -446,18 +659,12 @@ estime la probabilité de défaut à partir de 19 variables financières.
     st.subheader("Points de vigilance méthodologiques")
     st.markdown(
         """
-* Les résultats dépendent entièrement de la **qualité et de l'exhaustivité** des
-  données fournies ; un bilan déséquilibré est signalé automatiquement.
-* Les bandes de notation et les pondérations sont des **choix d'analyste**
-  modifiables dans le fichier `src/config.py` afin de les adapter à votre
-  secteur et à votre appétence au risque.
-* Les projections reposent sur des hypothèses **déterministes** (croissance,
-  marge, délais de paiement, taux) : elles doivent être confrontées à votre
-  connaissance du marché.
-* Le dispositif français de **prévention des difficultés** (mandat ad hoc,
-  conciliation, médiateur du crédit, commissions des chefs de services
-  financiers) doit être mobilisé dès les premiers signaux, en lien avec votre
-  expert-comptable, votre avocat et votre banque.
+- Le **dispositif marocain de prévention des difficultés des entreprises**
+  (**Livre V du Code de commerce** : prévention interne, prévention externe
+  et sauvegarde), ainsi que l'**accompagnement bancaire** et les dispositifs de
+  garantie et de financement tels que **Tamwilcom**, doivent être mobilisés dès
+  les premiers signaux, en lien avec votre expert-comptable, votre conseil et
+  vos partenaires financiers.
         """
     )
 
@@ -1053,7 +1260,199 @@ def page_diagnostic(analyse_courante: dict) -> None:
 # --------------------------------------------------------------------------- #
 # Page : score de risque et alertes
 # --------------------------------------------------------------------------- #
+def _synthese_dirigeant_3_phrases(
+    entreprise: str,
+    secteur: str,
+    devise_label: str,
+    annee: int,
+    analyse_courante: dict,
+) -> str:
+    """Résume le diagnostic en 3 phrases simples pour un dirigeant."""
+    result = analyse_courante["result"]
+    cls = result.cls
+    pd_comb = analyse_courante["pd_combinee"] or result.pd_expert
+    raw_alertes = analyse_courante.get("alertes")
+    if isinstance(raw_alertes, pd.DataFrame):
+        alertes_brutes = [] if raw_alertes.empty else raw_alertes.to_dict("records")
+    elif raw_alertes is None:
+        alertes_brutes = []
+    else:
+        alertes_brutes = list(raw_alertes)
+    nb_alertes = len(alertes_brutes)
 
+    phrase_1 = (
+        f"Pour l'exercice {annee}, {entreprise} ({secteur}) affiche un score "
+        f"de {result.score:.1f}/100 (Classe {cls['code']} — {cls['label']}) "
+        f"avec une probabilité de défaut combinée de {pd_comb:.1%}."
+    )
+
+    if nb_alertes == 0:
+        phrase_2 = (
+            "Aucun signal d'alerte critique n'a été détecté sur les ratios "
+            "et indicateurs qualitatifs évalués."
+        )
+    else:
+        libelles = [
+            str(a.get("label") or a.get("titre") or a.get("message") or "")
+            for a in alertes_brutes[:2]
+            if (a.get("label") or a.get("titre") or a.get("message"))
+        ]
+        resume_alertes = (
+            " et ".join(libelles)
+            if libelles
+            else "des points de vigilance financiers"
+        )
+        phrase_2 = (
+            f"{nb_alertes} alerte(s) ressortent sur le diagnostic, notamment "
+            f"autour de {resume_alertes} (montants en {devise_label})."
+        )
+
+    if result.score >= 70:
+        phrase_3 = (
+            "La situation est globalement saine : gardez un pilotage régulier "
+            "de la trésorerie et du besoin en fonds de roulement pour "
+            "consolider cette position."
+        )
+    elif result.score >= 45:
+        phrase_3 = (
+            "Une vigilance active est conseillée : sécurisez votre trésorerie à "
+            "court terme, maîtrisez les délais clients/fournisseurs et "
+            "activez les actions préventives ciblées."
+        )
+    else:
+        phrase_3 = (
+            "Une action rapide s'impose : engagez sans délai des mesures de "
+            "préservation de trésorerie et rapprochez-vous de votre "
+            "expert-comptable, de votre banque ou des dispositifs marocains "
+            "d'appui (Livre V du Code de commerce / Tamwilcom)."
+        )
+
+    return f"{phrase_1} {phrase_2} {phrase_3}"
+
+
+def _rapport_html_bytes(
+    entreprise: str,
+    secteur: str,
+    devise_label: str,
+    annee: int,
+    synthese: str,
+    analyse_courante: dict,
+) -> bytes:
+    """Génère un rapport HTML autonome (imprimable en PDF via Ctrl+P)."""
+    result = analyse_courante["result"]
+    cls = result.cls
+    agg = analyse_courante["aggregates"]
+    ratios = analyse_courante["ratios"]
+    altman = analyse_courante["altman"]
+    alertes_affiches = scoring.alerts_for_display(
+        analyse_courante.get("alertes") or []
+    )
+    pd_comb = analyse_courante["pd_combinee"] or result.pd_expert
+
+    lignes_ratios = "".join(
+        f"<tr><td>{k}</td><td>{v:.4f}</td></tr>"
+        for k, v in ratios.items()
+        if is_number(v)
+    )
+    lignes_alertes = "".join(
+        f"<li><b>{a.get('label', 'Alerte')} :</b> {a.get('message', '')}</li>"
+        for a in alertes_affiches
+    ) or "<li>Aucune alerte détectée.</li>"
+
+    z_txt = (
+        f"{float(altman['z_prime']):.2f}"
+        if is_number(altman.get("z_prime"))
+        else "n.d."
+    )
+
+    html = f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport RiskPilot — {entreprise}</title>
+<style>
+  body {{ font-family: Arial, sans-serif; color: #0F172A; margin: 28px; }}
+  h1 {{ color: #0F172A; border-bottom: 2px solid #1E3A8A; padding-bottom: 8px; }}
+  h2 {{ color: #1E3A8A; margin-top: 22px; }}
+  .box {{ background: #F8FAFC; border-left: 4px solid #1E3A8A; padding: 14px 18px; border-radius: 6px; }}
+  table {{ width: 100%; border-collapse: collapse; margin-top: 10px; }}
+  th, td {{ border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; font-size: 13px; }}
+  th {{ background: #0F172A; color: #FFFFFF; }}
+</style>
+</head>
+<body>
+  <h1>Rapport RiskPilot — {entreprise}</h1>
+  <p><b>Secteur :</b> {secteur} · <b>Exercice :</b> {annee} · <b>Devise :</b> {devise_label}</p>
+  <h2>Synthèse en langage clair</h2>
+  <div class="box"><p>{synthese}</p></div>
+  <h2>Scores et probabilité de défaut</h2>
+  <p><b>Score expert :</b> {result.score:.1f}/100 (Classe {cls['code']} — {cls['label']}) · "
+     f"<b>Altman Z'-Score :</b> {z_txt} · "
+     f"<b>PD combinée :</b> {pd_comb:.1%}</p>
+  <h2>Alertes</h2>
+  <ul>{lignes_alertes}</ul>
+  <h2>Principaux agrégats</h2>
+  <p><b>Chiffre d'affaires :</b> {agg.get('chiffre_affaires', 0):,.0f} · "
+     f"<b>EBE :</b> {agg.get('ebe', 0):,.0f} · "
+     f"<b>Résultat net :</b> {agg.get('resultat_net', 0):,.0f}</p>
+  <h2>Ratios calculés</h2>
+  <table>
+    <thead><tr><th>Ratio</th><th>Valeur</th></tr></thead>
+    <tbody>{lignes_ratios}</tbody>
+  </table>
+</body>
+</html>"""
+    return html.encode("utf-8")
+
+
+def _rapport_excel_bytes(
+    entreprise: str,
+    secteur: str,
+    devise_label: str,
+    annee: int,
+    synthese: str,
+    analyse_courante: dict,
+) -> bytes:
+    """Génère un classeur Excel (.xlsx) avec synthèse, ratios et alertes."""
+    result = analyse_courante["result"]
+    cls = result.cls
+    pd_comb = analyse_courante["pd_combinee"] or result.pd_expert
+    alertes_affiches = scoring.alerts_for_display(
+    analyse_courante.get("alertes") if analyse_courante.get("alertes") is not None else []
+    )
+    buffer = io.BytesIO()
+
+    df_synthese = pd.DataFrame([
+        {"Champ": "Entreprise", "Valeur": entreprise},
+        {"Champ": "Secteur", "Valeur": secteur},
+        {"Champ": "Exercice", "Valeur": annee},
+        {"Champ": "Devise", "Valeur": devise_label},
+        {"Champ": "Score expert (/100)", "Valeur": round(float(result.score), 2)},
+        {"Champ": "Classe", "Valeur": f"{cls['code']} — {cls['label']}"},
+        {"Champ": "PD combinée", "Valeur": round(float(pd_comb), 4)},
+        {"Champ": "Synthèse dirigeant", "Valeur": synthese},
+    ])
+
+    df_ratios = pd.DataFrame([
+        {"Ratio": k, "Valeur": float(v)}
+        for k, v in analyse_courante["ratios"].items()
+        if is_number(v)
+    ])
+
+    df_alertes = pd.DataFrame([
+        {
+            "Alerte": a.get("label", "Alerte"),
+            "Détail": a.get("message", ""),
+        }
+        for a in alertes_affiches
+    ]) or pd.DataFrame([{"Alerte": "Aucune alerte", "Détail": "Aucun franchissement de seuil détecté."}])
+
+    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+        df_synthese.to_excel(writer, sheet_name="Synthese", index=False)
+        df_ratios.to_excel(writer, sheet_name="Ratios", index=False)
+        df_alertes.to_excel(writer, sheet_name="Alertes", index=False)
+
+    return buffer.getvalue()
 def page_score(analyse_courante: dict) -> None:
     st.title("⚠️ Score de risque & alertes")
 
@@ -1093,6 +1492,61 @@ def page_score(analyse_courante: dict) -> None:
               f"{(analyse_courante['pd_combinee'] or result.pd_expert):.1%}")
     c4.metric("Ratios exploitables",
               f"{result.rat_valid}/{result.rat_total}")
+
+    annee_courante = int(num(analyse_courante.get("donnees", {}).get("annee")))
+    entreprise_courante = str(st.session_state["entreprise"])
+    secteur_courant = str(st.session_state["secteur"])
+    devise_courante = str(st.session_state["devise"])
+
+    synthese_3_phrases = _synthese_dirigeant_3_phrases(
+        entreprise=entreprise_courante,
+        secteur=secteur_courant,
+        devise_label=devise_courante,
+        annee=annee_courante,
+        analyse_courante=analyse_courante,
+    )
+
+    st.markdown(
+        f"""
+        <div class='rp-card'>
+            <h4>💬 Synthèse en langage clair</h4>
+            <p>{synthese_3_phrases}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    col_exp1, col_exp2 = st.columns(2)
+    with col_exp1:
+        st.download_button(
+            "📊 Télécharger le rapport complet (Excel)",
+            data=_rapport_excel_bytes(
+                entreprise_courante,
+                secteur_courant,
+                devise_courante,
+                annee_courante,
+                synthese_3_phrases,
+                analyse_courante,
+            ),
+            file_name=f"rapport_riskpilot_{annee_courante}.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            width="stretch",
+        )
+    with col_exp2:
+        st.download_button(
+            "📄 Télécharger le rapport complet (HTML / PDF)",
+            data=_rapport_html_bytes(
+                entreprise_courante,
+                secteur_courant,
+                devise_courante,
+                annee_courante,
+                synthese_3_phrases,
+                analyse_courante,
+            ),
+            file_name=f"rapport_riskpilot_{annee_courante}.html",
+            mime="text/html",
+            width="stretch",
+        )
 
     onglets = st.tabs(["🧭 Profil de risque", "🚨 Alertes",
                        "🧮 Détail du score", "📐 Altman Z'-Score",
