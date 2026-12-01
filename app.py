@@ -42,14 +42,7 @@ st.set_page_config(
 
 CSS = """
 <style>
-    /* Mise en page générale et espacements */
-    .block-container {
-        padding-top: 1.8rem;
-        padding-bottom: 2.5rem;
-        max-width: 1320px;
-    }
-
-    /* Typographie moderne pour les titres */
+    /* Typographie bleu marine */
     h1 {
         color: #0F172A;
         font-weight: 800;
@@ -57,75 +50,20 @@ CSS = """
         font-size: 2.1rem;
     }
     h2, h3 {
-        color: #1E293B;
+        color: #1E3A8A;
         font-weight: 700;
         letter-spacing: -0.015em;
     }
 
-    /* Cartes des indicateurs (st.metric) avec ombre douce et bordure fine */
-    div[data-testid="stMetric"] {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 16px 20px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    div[data-testid="stMetric"]:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
-    }
-
-    /* Barre latérale (Sidebar) structurée */
-    section[data-testid="stSidebar"] {
-        background-color: #FFFFFF;
-        border-right: 1px solid #E2E8F0;
-    }
-
-    /* Boutons arrondis et modernes */
-    .stButton > button {
-        border-radius: 8px;
-        font-weight: 600;
-        border: 1px solid #CBD5E1;
-        padding: 0.45rem 1rem;
-        transition: all 0.15s ease;
-    }
-    .stButton > button:hover {
-        border-color: #2563EB;
-        color: #2563EB;
-    }
-
-    /* Onglets (Tabs) style pilule moderne */
-    button[data-baseweb="tab"] {
-        border-radius: 8px 8px 0 0;
-        font-weight: 600;
-        padding: 8px 16px;
-    }
-
-    /* Badge de risque RiskPilot modernisé */
-    .rp-badge {
-        display: inline-block;
-        padding: 6px 14px;
-        border-radius: 999px;
-        color: #FFFFFF;
-        font-weight: 600;
-        font-size: 0.9rem;
-        letter-spacing: 0.01em;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-    }
-    /* Fond général et cartes de la page d'accueil */
-    .stApp {
-        background-color: #F8FAFC;
-    }
-
+    /* Cartes d'étapes avec accent bleu marine */
     .rp-card {
         background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-left: 4px solid #2563EB;
+        border: 1px solid #CBD5E1;
+        border-left: 4px solid #1E3A8A;
         border-radius: 12px;
         padding: 16px 20px;
         margin-bottom: 14px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
     .rp-card h4 {
         margin: 0 0 6px 0;
@@ -140,11 +78,35 @@ CSS = """
         line-height: 1.5;
     }
 
-    /* Texte secondaire dans la barre latérale */
-    .rp-small {
-        color: #64748B;
-        font-size: 0.85rem;
-        line-height: 1.4;
+    /* Bandeau d'en-tête bleu marine */
+    .rp-hero {
+        background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+        border: 1px solid #1E3A8A;
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin-bottom: 18px;
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+    .rp-hero h1 {
+        color: #FFFFFF;
+        margin: 0 0 6px 0;
+    }
+    .rp-hero-subtitle {
+        color: #DBEAFE;
+        font-size: 1.02rem;
+        font-weight: 500;
+    }
+    .rp-hero-tag {
+        display: inline-block;
+        background-color: rgba(255, 255, 255, 0.16);
+        color: #EFF6FF;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
     }
 </style>
 """
@@ -434,8 +396,16 @@ def sidebar() -> str:
 # --------------------------------------------------------------------------- #
 
 def page_accueil() -> None:
-    st.title(f"🛡️ {cfg.APP_TITLE}")
-    st.markdown(f"#### {cfg.APP_SUBTITLE}")
+    st.markdown(
+        f"""
+        <div class='rp-hero'>
+            <span class='rp-hero-tag'>RiskPilot · Analyse financière</span>
+            <h1>🛡️ {cfg.APP_TITLE}</h1>
+            <div class='rp-hero-subtitle'>{cfg.APP_SUBTITLE}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.markdown(
         """
