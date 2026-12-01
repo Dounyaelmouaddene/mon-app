@@ -61,14 +61,23 @@ CSS = """
     max-width: 1450px;
 }
 
-/* 2. HIDE STREAMLIT HEADER */
+/* 2. HIDE UNNECESSARY STREAMLIT ELEMENTS */
 #MainMenu,
-header[data-testid="stHeader"] [data-testid="stToolbar"],
-div[data-testid="stToolbar"],
 a[href*="github.com"],
 button[title*="Fork"],
 button[aria-label*="Fork"] {
     display: none !important;
+}
+
+/* Keep Streamlit header and sidebar controls visible */
+header[data-testid="stHeader"] {
+    visibility: visible !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 }
 
 /* 3. SIDEBAR */
@@ -1703,6 +1712,7 @@ def _rapport_html_bytes(
     return html.encode("utf-8")
 
 
+
 def _rapport_excel_bytes(
     entreprise: str,
     secteur: str,
@@ -1715,9 +1725,12 @@ def _rapport_excel_bytes(
     result = analyse_courante["result"]
     cls = result.cls
     pd_comb = analyse_courante["pd_combinee"] or result.pd_expert
+
     alertes_affiches = scoring.alerts_for_display(
-    analyse_courante.get("alertes") if analyse_courante.get("alertes") is not None else []
+        analyse_courante.get("alertes")
+        if analyse_courante.get("alertes") is not None else []
     )
+
     buffer = io.BytesIO()
 
     df_synthese = pd.DataFrame([
@@ -1743,7 +1756,15 @@ def _rapport_excel_bytes(
             "Détail": a.get("message", ""),
         }
         for a in alertes_affiches
-    ]) or pd.DataFrame([{"Alerte": "Aucune alerte", "Détail": "Aucun franchissement de seuil détecté."}])
+    ])
+
+    if df_alertes.empty:
+        df_alertes = pd.DataFrame([
+            {
+                "Alerte": "Aucune alerte",
+                "Détail": "Aucun franchissement de seuil détecté."
+            }
+        ])
 
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
         df_synthese.to_excel(writer, sheet_name="Synthese", index=False)
@@ -1751,6 +1772,7 @@ def _rapport_excel_bytes(
         df_alertes.to_excel(writer, sheet_name="Alertes", index=False)
 
     return buffer.getvalue()
+
 def page_score(analyse_courante: dict) -> None:
     st.markdown("""
         <div class="rp-home-hero">
@@ -2644,11 +2666,11 @@ def page_portefeuille() -> None:
     c4.metric("Alertes critiques", int(ligne["nb_alertes_critiques"]))
 
     portefeuille = st.session_state["portefeuille"]
-    hist = portefeuille[portefeuille["entreprise"].astype(str) == str(choix)]
+    hist= portefeuille[portefeuille["entreprise"].astype(str) == str(choix)]
     if not hist.empty and "annee" in hist.columns:
         agregats = []
         hist = hist.sort_values("annee")
-        lignes_brutes = [row.to_dict() for _, row in hist.iterrows()]
+        lignes_brutes= [row.to_dict() for _, row in hist.iterrows()]
         for i, d in enumerate(lignes_brutes):
             a = compute_aggregates(d)
             agregats.append({
