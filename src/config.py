@@ -26,8 +26,8 @@ APP_SUBTITLE = "Prévision et anticipation des risques financiers des entreprise
 
 #: Devises proposées (libellé -> symbole d'affichage)
 CURRENCIES: dict[str, str] = {
-    "EUR (€)": "€",
     "MAD (DH)": "DH",
+    "EUR (€)": "€",
     "USD ($)": "$",
     "XOF (FCFA)": "FCFA",
     "TND (DT)": "DT",
@@ -726,6 +726,30 @@ ALERT_THRESHOLDS: dict[str, dict] = {
 
 #: Repères sectoriels (médianes indicatives) utilisés pour le positionnement.
 SECTOR_BENCHMARKS: dict[str, dict[str, float]] = {
+    "Agro-industrie": {
+        "liquidite_generale": 1.35, "autonomie_financiere": 0.30,
+        "levier_dettes_fin_cp": 1.10, "marge_ebe": 0.08, "marge_nette": 0.025,
+        "dso": 50.0, "dio": 60.0, "dpo": 55.0, "cycle_conversion": 55.0,
+        "croissance_ca": 0.03,
+    },
+    "Tourisme & Hôtellerie": {
+        "liquidite_generale": 1.15, "autonomie_financiere": 0.28,
+        "levier_dettes_fin_cp": 1.30, "marge_ebe": 0.14, "marge_nette": 0.03,
+        "dso": 30.0, "dio": 10.0, "dpo": 50.0, "cycle_conversion": -10.0,
+        "croissance_ca": 0.05,
+    },
+    "BTP & Immobilier": {
+        "liquidite_generale": 1.20, "autonomie_financiere": 0.22,
+        "levier_dettes_fin_cp": 1.35, "marge_ebe": 0.07, "marge_nette": 0.025,
+        "dso": 80.0, "dio": 45.0, "dpo": 75.0, "cycle_conversion": 50.0,
+        "croissance_ca": 0.04,
+    },
+    "Commerce & Distribution": {
+        "liquidite_generale": 1.25, "autonomie_financiere": 0.26,
+        "levier_dettes_fin_cp": 1.20, "marge_ebe": 0.05, "marge_nette": 0.02,
+        "dso": 35.0, "dio": 55.0, "dpo": 50.0, "cycle_conversion": 40.0,
+        "croissance_ca": 0.04,
+    },
     "Industrie manufacturière": {
         "liquidite_generale": 1.45, "autonomie_financiere": 0.32,
         "levier_dettes_fin_cp": 1.00, "marge_ebe": 0.09, "marge_nette": 0.03,

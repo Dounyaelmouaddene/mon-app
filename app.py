@@ -42,71 +42,14 @@ st.set_page_config(
 
 CSS = """
 <style>
-    /* Typographie bleu marine */
-    h1 {
-        color: #0F172A;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        font-size: 2.1rem;
-    }
-    h2, h3 {
-        color: #1E3A8A;
-        font-weight: 700;
-        letter-spacing: -0.015em;
-    }
-
-    /* Cartes d'étapes avec accent bleu marine */
-    .rp-card {
-        background-color: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-left: 4px solid #1E3A8A;
-        border-radius: 12px;
-        padding: 16px 20px;
-        margin-bottom: 14px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-    }
-    .rp-card h4 {
-        margin: 0 0 6px 0;
-        color: #0F172A;
-        font-size: 1.05rem;
-        font-weight: 700;
-    }
-    .rp-card p {
-        margin: 0;
-        color: #475569;
-        font-size: 0.94rem;
-        line-height: 1.5;
-    }
-
-    /* Bandeau d'en-tête bleu marine */
-    .rp-hero {
-        background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
-        border: 1px solid #1E3A8A;
-        border-radius: 14px;
-        padding: 20px 24px;
-        margin-bottom: 18px;
-        color: #FFFFFF;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-    }
-    .rp-hero h1 {
-        color: #FFFFFF;
-        margin: 0 0 6px 0;
-    }
-    .rp-hero-subtitle {
-        color: #DBEAFE;
-        font-size: 1.02rem;
-        font-weight: 500;
-    }
-    .rp-hero-tag {
-        display: inline-block;
-        background-color: rgba(255, 255, 255, 0.16);
-        color: #EFF6FF;
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        font-size: 0.78rem;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 999px;
-        margin-bottom: 8px;
+    /* Masquer le menu principal Streamlit et les boutons Fork / GitHub en haut à droite */
+    #MainMenu,
+    header[data-testid="stHeader"] [data-testid="stToolbar"],
+    div[data-testid="stToolbar"],
+    a[href*="github.com"],
+    button[title*="Fork"],
+    button[aria-label*="Fork"] {
+        display: none !important;
     }
 </style>
 """
@@ -132,7 +75,7 @@ def _init_state() -> None:
     if "secteur" not in st.session_state:
         st.session_state["secteur"] = "Industrie manufacturière"
     if "devise" not in st.session_state:
-        st.session_state["devise"] = "EUR (€)"
+        st.session_state["devise"] = "MAD (DH)"
     if "historique" not in st.session_state:
         st.session_state["historique"] = pd.DataFrame()
     if "portefeuille" not in st.session_state:
