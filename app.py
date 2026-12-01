@@ -552,122 +552,350 @@ def sidebar() -> str:
 # --------------------------------------------------------------------------- #
 
 def page_accueil() -> None:
-    st.markdown(
-        f"""
-        <div class='rp-hero'>
-            <span class='rp-hero-tag'>RiskPilot · Analyse financière</span>
-            <h1>🛡️ {cfg.APP_TITLE}</h1>
-            <div class='rp-hero-subtitle'>{cfg.APP_SUBTITLE}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
-    st.markdown(
-        """
-RiskPilot analyse les états financiers d'une entreprise pour **détecter les
-signaux annonciateurs de difficultés**, estimer une **probabilité de défaut**
-et proposer des **actions préventives** hiérarchisées et chiffrées.
-        """
-    )
+    # ===== STYLE DE LA PAGE D'ACCUEIL =====
+    st.markdown("""
+    <style>
+    .rp-home-hero {
+        background: linear-gradient(120deg, #142B46 0%, #153C55 55%, #075E68 100%);
+        border: 1px solid #267C88;
+        border-radius: 22px;
+        padding: 35px 32px;
+        margin: 5px 0 25px 0;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    }
+
+    .rp-home-tag {
+        color: #48E4D0;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .rp-home-title {
+        color: #FFFFFF;
+        font-size: 42px;
+        font-weight: 900;
+        margin: 14px 0 8px 0;
+    }
+
+    .rp-home-subtitle {
+        color: #C9E8F0;
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .rp-home-description {
+        color: #D7E4F2;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 20px 4px 25px 4px;
+    }
+
+    .rp-step-card {
+        background: linear-gradient(145deg, #1A2B43, #142238);
+        border: 1px solid #34516F;
+        border-radius: 16px;
+        padding: 22px 20px;
+        min-height: 155px;
+        margin-bottom: 12px;
+        transition: all 0.25s ease;
+    }
+
+    .rp-step-number {
+        display: inline-block;
+        background: linear-gradient(135deg, #13D6C0, #3985FF);
+        color: #FFFFFF;
+        font-size: 17px;
+        font-weight: 900;
+        padding: 7px 12px;
+        border-radius: 9px;
+        margin-bottom: 12px;
+    }
+
+    .rp-step-title {
+        color: #FFFFFF;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 9px;
+    }
+
+    .rp-step-text {
+        color: #B8CBE0;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .rp-method-card {
+        background: #15243A;
+        border: 1px solid #34516F;
+        border-top: 3px solid #13D6C0;
+        border-radius: 15px;
+        padding: 18px;
+        min-height: 110px;
+        margin-bottom: 12px;
+    }
+
+    .rp-method-title {
+        color: #48E4D0;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .rp-section-label {
+        color: #13D6C0;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .rp-risk-box {
+        background: linear-gradient(120deg, #123B43, #173B55);
+        border: 1px solid #13BFAE;
+        border-radius: 14px;
+        padding: 22px;
+        margin: 20px 0;
+    }
+
+    .rp-risk-title {
+        color: #48E4D0;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .rp-risk-text {
+        color: #E0F0F5;
+        line-height: 1.7;
+        font-size: 14px;
+    }
+
+    .rp-warning-box {
+        background: #2A2730;
+        border: 1px solid #A97935;
+        border-left: 4px solid #F5A623;
+        border-radius: 12px;
+        padding: 20px;
+        color: #F3E8D4;
+        line-height: 1.8;
+        margin-top: 12px;
+    }
+
+    .rp-divider {
+        height: 1px;
+        background: linear-gradient(90deg, #13D6C0, #294663, transparent);
+        margin: 28px 0;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    # ===== 1. HERO =====
+    st.markdown(f"""
+    <div class="rp-home-hero">
+        <div class="rp-home-tag">FINANCIAL INTELLIGENCE · RISK ANALYTICS</div>
+        <div class="rp-home-title">🛡️ {cfg.APP_TITLE}</div>
+        <div class="rp-home-subtitle">{cfg.APP_SUBTITLE}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="rp-home-description">
+        RiskPilot est une solution d'analyse financière prédictive destinée
+        à <b>anticiper les difficultés des entreprises</b>.
+        Elle analyse les états financiers, détecte les signaux annonciateurs
+        de difficultés, estime une probabilité de défaut et propose des
+        <b>actions préventives hiérarchisées et chiffrées</b>.
+    </div>
+    """, unsafe_allow_html=True)
+
+    # ===== 2. PARCOURS D'ANALYSE =====
+    st.markdown("""
+    <div class="rp-section-label">01 — PROCESSUS D'ANALYSE</div>
+    <h2 style="color:#FFFFFF; margin-top:4px;">
+        Comment fonctionne RiskPilot ?
+    </h2>
+    """, unsafe_allow_html=True)
 
     etapes = [
-        ("1️⃣ Saisir ou importer", "Formulaire guidé, import CSV/Excel ou jeu de "
-         "démonstration en un clic."),
-        ("2️⃣ Diagnostiquer", "Ratios de liquidité, structure, rentabilité, "
-         "gestion, croissance et comparaison sectorielle."),
-        ("3️⃣ Noter le risque", "Score 0-100, classe A à E, probabilité de défaut "
-         "combinant trois moteurs."),
-        ("4️⃣ Anticiper", "Projection à 5 ans sous trois scénarios, avec "
-         "détection de la première rupture."),
+        ("01", "📥 Saisir ou importer",
+         "Formulaire guidé, import CSV/Excel ou jeu de démonstration en un clic."),
+        ("02", "📊 Diagnostiquer",
+         "Ratios de liquidité, structure, rentabilité, gestion, croissance et comparaison sectorielle."),
+        ("03", "🎯 Noter le risque",
+         "Score de 0 à 100, classe A à E et probabilité de défaut combinant trois moteurs."),
+        ("04", "🔮 Anticiper",
+         "Projection à 5 ans sous trois scénarios, avec détection de la première rupture.")
     ]
-    lignes_etapes = [st.columns(2), st.columns(2)]
-    for i, (titre, texte) in enumerate(etapes):
-        with lignes_etapes[i // 2][i % 2]:
+
+    cols = st.columns(4)
+
+    for i, (numero, titre, description) in enumerate(etapes):
+        with cols[i]:
+            st.markdown(f"""
+            <div class="rp-step-card">
+                <div class="rp-step-number">{numero}</div>
+                <div class="rp-step-title">{titre}</div>
+                <div class="rp-step-text">{description}</div>
+            </div>
+            """, unsafe_allow_html=True)
+
+    st.markdown('<div class="rp-divider"></div>',
+                unsafe_allow_html=True)
+
+    # ===== 3. METHODOLOGIE =====
+    st.markdown("""
+    <div class="rp-section-label">02 — MÉTHODOLOGIE</div>
+    <h2 style="color:#FFFFFF;">Les trois moteurs de notation</h2>
+    <p style="color:#AFC2D9;">
+        Une approche complémentaire combinant analyse financière,
+        modèle académique et intelligence artificielle.
+    </p>
+    """, unsafe_allow_html=True)
+
+    g1, g2, g3 = st.columns(3)
+
+    with g1:
+        with st.container(border=True):
+            st.markdown("""
+            <div class="rp-method-card">
+                <div class="rp-method-title">🧮 Score expert</div>
+                <p style="color:#B8CBE0;">
+                    Évaluation financière fondée sur des ratios,
+                    des seuils explicites et des pondérations
+                    par dimension.
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            st.markdown("##### Pondération des dimensions")
+
             st.markdown(
-                f"<div class='rp-card'><h4>{titre}</h4><p>{texte}</p></div>",
-                unsafe_allow_html=True,
+                "| Dimension | Poids |\n|---|---|\n" +
+                "\n".join(
+                    f"| {cfg.DIMENSIONS[k]['icon']} "
+                    f"{cfg.DIMENSIONS[k]['label']} "
+                    f"| {cfg.DIMENSIONS[k]['weight']:.0%} |"
+                    for k in cfg.DIMENSIONS
+                )
             )
 
-    st.divider()
-    st.subheader("Méthode de notation")
-    g1, g2, g3 = st.columns(3)
-    with g1:
-        st.markdown("##### 🧮 Score expert")
-        st.markdown(
-            """
-Chaque ratio est noté de **0 à 100** selon des bandes de seuils explicites,
-puis agrégé par dimension :
+            st.caption(
+                "Des malus sont appliqués aux signaux faibles : "
+                "incidents bancaires, retards de salaires, pertes "
+                "récurrentes, dépendance client et contentieux."
+            )
 
-| Dimension | Pondération |
-|---|---|
-""" + "\n".join(
-                f"| {cfg.DIMENSIONS[k]['icon']} {cfg.DIMENSIONS[k]['label']} "
-                f"| {cfg.DIMENSIONS[k]['weight']:.0%} |"
-                for k in cfg.DIMENSIONS
-            ) + """
-
-Des **malus** sont appliqués pour les signaux faibles (incidents bancaires,
-retards de salaires, pertes récurrentes, dépendance client, contentieux…).
-            """
-        )
     with g2:
-        st.markdown("##### 📐 Altman Z'-Score")
-        st.markdown(
-            """
-Modèle académique de référence (Altman, 1983 pour les entreprises non cotées) :
+        with st.container(border=True):
+            st.markdown("""
+            <div class="rp-method-card">
+                <div class="rp-method-title">📐 Altman Z'-Score</div>
+                <p style="color:#B8CBE0;">
+                    Modèle académique de référence pour l'évaluation
+                    du risque de défaillance.
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
 
-```
-Z' = 0,717·X1 + 0,847·X2 + 3,107·X3 + 0,420·X4 + 0,998·X5
-```
+            st.markdown("##### Formule du modèle")
 
-avec X1 = BFR/actif, X2 = réserves/actif, X3 = résultat d'exploitation/actif,
-X4 = fonds propres/dettes, X5 = CA/actif.
+            st.latex(
+                r"Z'=0.717X_1+0.847X_2+3.107X_3"
+                r"+0.420X_4+0.998X_5"
+            )
 
-* Z' > 2,90 → zone saine
-* 1,23 – 2,90 → zone grise
-* Z' < 1,23 → zone de détresse
+            st.markdown("""
+            **Interprétation :**
 
-Le Z''-Score (services / marchés émergents) est également calculé.
-            """
-        )
+            - 🟢 Z' > 2,90 : zone saine
+            - 🟠 1,23 à 2,90 : zone grise
+            - 🔴 Z' < 1,23 : zone de détresse
+            """)
+
+            st.caption(
+                "Le Z''-Score (services / marchés émergents) "
+                "est également calculé."
+            )
+
     with g3:
-        st.markdown("##### 🧠 Apprentissage automatique")
-        st.markdown(
-            """
-Un modèle de **régression logistique** (et une forêt aléatoire de contrôle)
-estime la probabilité de défaut à partir de 19 variables financières.
+        with st.container(border=True):
+            st.markdown("""
+            <div class="rp-method-card">
+                <div class="rp-method-title">🧠 Machine Learning</div>
+                <p style="color:#B8CBE0;">
+                    Estimation de la probabilité de défaut à partir
+                    de variables financières.
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
 
-* Par défaut, l'outil s'entraîne sur un jeu de données **synthétique de
-  démonstration** : il illustre la méthode et ne doit pas être utilisé comme
-  modèle de production.
-* Importez votre propre historique (une ligne par entreprise et par exercice,
-  colonne `defaut` = 1/0) pour réentraîner le modèle sur des données réelles.
-            """
-        )
+            st.markdown("##### Modèles utilisés")
 
+            st.markdown("""
+            - Régression logistique
+            - Forêt aléatoire de contrôle
+            - 19 variables financières
+            """)
+
+            st.caption(
+                "Le modèle utilise par défaut des données "
+                "synthétiques de démonstration. Importez un "
+                "historique réel pour le réentraîner."
+            )
+
+    # ===== 4. PROBABILITE DE DEFAUT =====
     pd_weights = " · ".join(
-        f"{k} {v:.0%}" for k, v in cfg.ENGINE_WEIGHTS.items()
-    )
-    st.info(
-        f"**Probabilité de défaut combinée** = moyenne pondérée des trois moteurs "
-        f"({pd_weights}) ; les moteurs indisponibles sont automatiquement "
-        "redistribués. Le score expert reste toujours calculé."
+        f"{k} : {v:.0%}"
+        for k, v in cfg.ENGINE_WEIGHTS.items()
     )
 
-    st.divider()
-    st.subheader("Points de vigilance méthodologiques")
-    st.markdown(
-        """
-- Le **dispositif marocain de prévention des difficultés des entreprises**
-  (**Livre V du Code de commerce** : prévention interne, prévention externe
-  et sauvegarde), ainsi que l'**accompagnement bancaire** et les dispositifs de
-  garantie et de financement tels que **Tamwilcom**, doivent être mobilisés dès
-  les premiers signaux, en lien avec votre expert-comptable, votre conseil et
-  vos partenaires financiers.
-        """
-    )
+    st.markdown(f"""
+    <div class="rp-risk-box">
+        <div class="rp-risk-title">
+            ⚡ Probabilité de défaut combinée
+        </div>
+        <div class="rp-risk-text">
+            La probabilité de défaut est calculée par une moyenne
+            pondérée des trois moteurs : <b>{pd_weights}</b>.
+            Les moteurs indisponibles sont automatiquement
+            redistribués. Le score expert reste toujours calculé.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
+    st.markdown('<div class="rp-divider"></div>',
+                unsafe_allow_html=True)
+
+    # ===== 5. VIGILANCE METHODOLOGIQUE =====
+    st.markdown("""
+    <div class="rp-section-label">03 — ENVIRONNEMENT ET VIGILANCE</div>
+    <h2 style="color:#FFFFFF;">Points de vigilance méthodologiques</h2>
+
+    <div class="rp-warning-box">
+        <b>⚠️ Prévention des difficultés des entreprises au Maroc</b>
+        <br><br>
+        Le dispositif marocain de prévention des difficultés des
+        entreprises (Livre V du Code de commerce : prévention interne,
+        prévention externe et sauvegarde), ainsi que l'accompagnement
+        bancaire et les dispositifs de garantie et de financement tels
+        que Tamwilcom, doivent être mobilisés dès les premiers signaux,
+        en lien avec votre expert-comptable, votre conseil et vos
+        partenaires financiers.
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div style="text-align:center; padding:25px 0 5px 0;
+                color:#7188A4; font-size:12px;">
+        RISKPILOT · FINANCIAL RISK INTELLIGENCE
+        <br>
+        Anticiper aujourd'hui pour sécuriser demain.
+    </div>
+    """, unsafe_allow_html=True)
 
 # --------------------------------------------------------------------------- #
 # Page : saisie des données
