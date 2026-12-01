@@ -1227,43 +1227,113 @@ def page_saisie() -> None:
 # Page : diagnostic financier
 # --------------------------------------------------------------------------- #
 
+
 def page_diagnostic(analyse_courante: dict) -> None:
-    st.title("📊 Diagnostic financier")
 
     agg = analyse_courante["aggregates"]
     ratios = analyse_courante["ratios"]
     donnees = analyse_courante["donnees"]
     result = analyse_courante["result"]
 
+    # ===== HEADER DU DIAGNOSTIC =====
+    st.markdown("""
+    <div style="
+        background:linear-gradient(120deg,#142B46,#075E68);
+        border:1px solid #267C88;
+        border-radius:18px;
+        padding:24px 28px;
+        margin-bottom:20px;">
+        <div style="color:#48E4D0;font-size:12px;
+                    font-weight:800;letter-spacing:2px;">
+            RISKPILOT · FINANCIAL INTELLIGENCE
+        </div>
+        <h1 style="color:white;margin:10px 0 5px 0;">
+            📊 Diagnostic financier
+        </h1>
+        <p style="color:#C9E8F0;margin:0;">
+            Vue globale de la santé financière de l'entreprise
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
     st.markdown(
-        f"**{st.session_state['entreprise']}** · secteur : "
-        f"{st.session_state['secteur']} · exercice "
-        f"{int(num(donnees.get('annee')))} · devise : {st.session_state['devise']}"
+        f"**🏢 {st.session_state['entreprise']}**"
+        f"　|　 Secteur : {st.session_state['secteur']}"
+        f"　|　 Exercice : {int(num(donnees.get('annee')))}"
+        f"　|　 Devise : {st.session_state['devise']}"
     )
 
-    # ------------------------------- indicateurs ---------------------------- #
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Chiffre d'affaires", m(agg["chiffre_affaires"]))
-    c2.metric("EBE", m(agg["ebe"]),
-              delta=f"{num(ratios.get('marge_ebe')):.1%} du CA"
-              if is_number(ratios.get("marge_ebe")) else None)
-    c3.metric("Résultat net", m(agg["resultat_net"]))
-    c4.metric("Capitaux propres", m(agg["capitaux_propres"]))
-    c5.metric("Trésorerie", m(agg["tresorerie"]),
-              delta=f"{num(ratios.get('tresorerie_jours_ca')):.0f} j de CA"
-              if is_number(ratios.get("tresorerie_jours_ca")) else None)
+    st.divider()
 
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Total bilan", m(agg["total_actif"]))
-    c2.metric("Dettes financières", m(agg["dettes_financieres"]))
-    c3.metric("BFR", m(agg["bfr"]),
-              delta=f"{num(ratios.get('bfr_jours_ca')):.0f} j de CA"
-              if is_number(ratios.get("bfr_jours_ca")) else None,
-              delta_color="inverse")
-    c4.metric("Fonds de roulement", m(agg["fonds_roulement"]))
-    c5.metric("Autonomie financière",
-              f"{num(ratios.get('autonomie_financiere')):.1%}"
-              if is_number(ratios.get("autonomie_financiere")) else "n.d.")
+    # ===== INDICATEURS FINANCIERS =====
+    st.markdown("""
+    <div style="color:#48E4D0;font-size:12px;
+                font-weight:800;letter-spacing:1.5px;">
+        01 — PERFORMANCE FINANCIÈRE
+    </div>
+    <h3 style="color:white;">Indicateurs clés de performance</h3>
+    """, unsafe_allow_html=True)
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    with c1:
+        st.metric("💰 Chiffre d'affaires", m(agg["chiffre_affaires"]))
+
+    with c2:
+        st.metric(
+            "📈 EBE",
+            m(agg["ebe"]),
+            delta=f"{num(ratios.get('marge_ebe')):.1%} du CA"
+            if is_number(ratios.get("marge_ebe")) else None
+        )
+
+    with c3:
+        st.metric("💵 Résultat net", m(agg["resultat_net"]))
+
+    with c4:
+        st.metric("🏦 Capitaux propres", m(agg["capitaux_propres"]))
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    with c1:
+        st.metric(
+            "💧 Trésorerie",
+            m(agg["tresorerie"]),
+            delta=f"{num(ratios.get('tresorerie_jours_ca')):.0f} j de CA"
+            if is_number(ratios.get("tresorerie_jours_ca")) else None
+        )
+
+    with c2:
+        st.metric("📊 Total bilan", m(agg["total_actif"]))
+
+    with c3:
+        st.metric("🔗 Dettes financières", m(agg["dettes_financieres"]))
+
+    with c4:
+        st.metric(
+            "📦 BFR",
+            m(agg["bfr"]),
+            delta=f"{num(ratios.get('bfr_jours_ca')):.0f} j de CA"
+            if is_number(ratios.get("bfr_jours_ca")) else None,
+            delta_color="inverse"
+        )
+
+    c1, c2 = st.columns(2)
+
+    with c1:
+        st.metric("⚖️ Fonds de roulement", m(agg["fonds_roulement"]))
+
+    with c2:
+        st.metric(
+            "🛡️ Autonomie financière",
+            f"{num(ratios.get('autonomie_financiere')):.1%}"
+            if is_number(ratios.get("autonomie_financiere")) else "n.d."
+        )
+
+    st.markdown('<div style="height:12px;"></div>',
+                unsafe_allow_html=True)
+
+    # ===== ANALYSE DE COHERENCE =====
 
     # ------------------------------- cohérence ------------------------------ #
     ecart = agg["ecart_bilan"]
