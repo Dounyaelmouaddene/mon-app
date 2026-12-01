@@ -69,17 +69,19 @@ button[aria-label*="Fork"] {
     display: none !important;
 }
 
-/* Keep Streamlit header and sidebar controls visible */
+/* Keep Streamlit header visible */
 header[data-testid="stHeader"] {
     visibility: visible !important;
+    display: flex !important;
 }
 
+/* Restore sidebar navigation controls */
 [data-testid="stSidebarCollapsedControl"] {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
+    pointer-events: auto !important;
 }
-
 /* 3. SIDEBAR */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #111D30, #0B1424);
